@@ -26,12 +26,14 @@ Vos conversations, uploads et médias générés restent chez vous. La clé API 
 
 ## Démarrage rapide
 
+
+
 ### Option 1 — Installation globale (recommandée)
 
 Prérequis : [pnpm](https://pnpm.io/).
 
 ```bash
-pnpm -g github:glitchkids/chat.gk
+pnpm -g github:glitchkids/chat.gk#path:/dist
 chat.gk
 ```
 

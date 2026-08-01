@@ -29,10 +29,12 @@ La base SQLite et les fichiers sont stockés dans `./data/` par défaut. Les mig
 
 ## Installation globale
 
+
+
 ### Depuis GitHub (recommandé)
 
 ```bash
-pnpm -g github:glitchkids/chat.gk
+pnpm -g github:glitchkids/chat.gk#path:/dist
 chat.gk
 ```
 
@@ -62,19 +64,25 @@ La CLI `chat.gk` :
 
 > **Windows** : `better-sqlite3` est un module natif. `npm install -g` peut nécessiter [Visual Studio Build Tools](https://visualstudio.microsoft.com/visual-cpp-build-tools/).
 
+
+
 ## Scripts
 
-| Commande | Description |
-|----------|-------------|
-| `pnpm dev` | Serveur de développement Vite |
-| `pnpm build` | Build production (adapter-node) |
-| `pnpm preview` | Prévisualisation du build |
-| `pnpm version:bump patch` | Incrémente la version dans `package.json` |
+
+| Commande                               | Description                                |
+| -------------------------------------- | ------------------------------------------ |
+| `pnpm dev`                             | Serveur de développement Vite              |
+| `pnpm build`                           | Build production (adapter-node)            |
+| `pnpm preview`                         | Prévisualisation du build                  |
+| `pnpm version:bump patch`              | Incrémente la version dans `package.json`  |
 | `pnpm version:bump minor --tag --push` | Release : bump, commit, tag `vX.Y.Z`, push |
-| `pnpm check` | Vérification TypeScript + Svelte |
-| `pnpm db:push` | Appliquer le schéma SQLite (dev) |
-| `pnpm db:generate` | Générer une migration Drizzle |
-| `pnpm db:studio` | Interface Drizzle Studio |
+| `pnpm check`                           | Vérification TypeScript + Svelte           |
+| `pnpm db:push`                         | Appliquer le schéma SQLite (dev)           |
+| `pnpm db:generate`                     | Générer une migration Drizzle              |
+| `pnpm db:studio`                       | Interface Drizzle Studio                   |
+
+
+
 
 ### Versionnement
 
@@ -91,6 +99,8 @@ pnpm version:bump patch --tag --push
 pnpm version:bump patch --dry-run
 ```
 
+
+
 ## Publication npm
 
 ```bash
@@ -103,15 +113,19 @@ Fichiers publiés : `bin/`, `build/`, `drizzle/` (voir `package.json` → `files
 
 ## Variables d’environnement
 
-| Variable | Description | Défaut |
-|----------|-------------|--------|
-| `OPENROUTER_API_KEY` | Clé API OpenRouter (requise) | — |
-| `DATABASE_URL` | Chemin SQLite | `data/app.db` ou `~/.chat.gk/app.db` |
-| `CHAT_GK_DATA` | Répertoire data racine | `./data` ou `~/.chat.gk` |
-| `HOST` | Interface d’écoute | `127.0.0.1` |
-| `PORT` | Port HTTP | `5173` |
-| `ORIGIN` | URL publique (referrer OpenRouter) | `http://HOST:PORT` |
-| `DRIZZLE_MIGRATIONS_FOLDER` | Dossier migrations (CLI) | `./drizzle` |
+
+| Variable                    | Description                        | Défaut                               |
+| --------------------------- | ---------------------------------- | ------------------------------------ |
+| `OPENROUTER_API_KEY`        | Clé API OpenRouter (requise)       | —                                    |
+| `DATABASE_URL`              | Chemin SQLite                      | `data/app.db` ou `~/.chat.gk/app.db` |
+| `CHAT_GK_DATA`              | Répertoire data racine             | `./data` ou `~/.chat.gk`             |
+| `HOST`                      | Interface d’écoute                 | `127.0.0.1`                          |
+| `PORT`                      | Port HTTP                          | `5173`                               |
+| `ORIGIN`                    | URL publique (referrer OpenRouter) | `http://HOST:PORT`                   |
+| `DRIZZLE_MIGRATIONS_FOLDER` | Dossier migrations (CLI)           | `./drizzle`                          |
+
+
+
 
 ## Sécurité de la clé API
 
@@ -121,16 +135,22 @@ Fichiers publiés : `bin/`, `build/`, `drizzle/` (voir `package.json` → `files
 - En install globale, protégez `~/.chat.gk/.env` (`chmod 600`)
 - Par défaut le serveur écoute sur `127.0.0.1` uniquement
 
+
+
 ## Stack technique
 
-| Couche | Technologie |
-|--------|-------------|
-| UI | Svelte 5, SvelteKit 2, Vite |
-| Chat IA | Effect + `@effect/ai` + `@effect/ai-openrouter` |
-| Médias IA | `@openrouter/sdk` |
-| Base de données | Drizzle ORM + better-sqlite3 |
-| Markdown | marked + isomorphic-dompurify + highlight.js |
-| Déploiement | `@sveltejs/adapter-node`, CLI `bin/chat.gk.js` |
+
+| Couche          | Technologie                                     |
+| --------------- | ----------------------------------------------- |
+| UI              | Svelte 5, SvelteKit 2, Vite                     |
+| Chat IA         | Effect + `@effect/ai` + `@effect/ai-openrouter` |
+| Médias IA       | `@openrouter/sdk`                               |
+| Base de données | Drizzle ORM + better-sqlite3                    |
+| Markdown        | marked + isomorphic-dompurify + highlight.js    |
+| Déploiement     | `@sveltejs/adapter-node`, CLI `bin/chat.gk.js`  |
+
+
+
 
 ## Structure du projet
 
@@ -155,22 +175,28 @@ src/
     api/                    # Routes REST + SSE
 ```
 
+
+
 ## API (aperçu)
 
-| Méthode | Route | Rôle |
-|---------|-------|------|
-| `GET` | `/api/conversations` | Liste des conversations |
-| `POST` | `/api/conversations` | Créer une conversation |
-| `GET/PATCH/DELETE` | `/api/conversations/[id]` | Détail, mise à jour, suppression |
-| `POST` | `/api/chat` | Stream chat (SSE) |
-| `PATCH/DELETE` | `/api/messages/[id]` | Éditer / supprimer un message |
-| `POST` | `/api/messages/[id]/regenerate` | Régénérer une réponse |
-| `GET` | `/api/models` | Liste des modèles OpenRouter |
-| `POST` | `/api/uploads` | Upload de fichier |
-| `POST` | `/api/images` | Génération d’image |
-| `POST` | `/api/videos` | Démarrer une génération vidéo |
-| `GET` | `/api/videos/[id]` | Polling statut vidéo |
-| `GET` | `/api/media/[...path]` | Servir les médias stockés |
+
+| Méthode            | Route                           | Rôle                             |
+| ------------------ | ------------------------------- | -------------------------------- |
+| `GET`              | `/api/conversations`            | Liste des conversations          |
+| `POST`             | `/api/conversations`            | Créer une conversation           |
+| `GET/PATCH/DELETE` | `/api/conversations/[id]`       | Détail, mise à jour, suppression |
+| `POST`             | `/api/chat`                     | Stream chat (SSE)                |
+| `PATCH/DELETE`     | `/api/messages/[id]`            | Éditer / supprimer un message    |
+| `POST`             | `/api/messages/[id]/regenerate` | Régénérer une réponse            |
+| `GET`              | `/api/models`                   | Liste des modèles OpenRouter     |
+| `POST`             | `/api/uploads`                  | Upload de fichier                |
+| `POST`             | `/api/images`                   | Génération d’image               |
+| `POST`             | `/api/videos`                   | Démarrer une génération vidéo    |
+| `GET`              | `/api/videos/[id]`              | Polling statut vidéo             |
+| `GET`              | `/api/media/[...path]`          | Servir les médias stockés        |
+
+
+
 
 ## Fonctionnalités implémentées (référence)
 
@@ -182,3 +208,4 @@ src/
 - Usage tokens / coût (si renvoyé par OpenRouter)
 - Export Markdown côté client
 - Thème clair / sombre
+
