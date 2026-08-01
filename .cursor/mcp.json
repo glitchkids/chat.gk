@@ -1,0 +1,18 @@
+{
+  "mcpServers": {
+    "codegraph": {
+      "type": "stdio",
+      "command": "codegraph",
+      "args": [
+        "serve",
+        "--mcp",
+        "--path",
+        "C:\\Users\\User\\Desktop\\prospect-qualification-form"
+      ]
+    },
+    "effect-docs": {
+      "command": "npx",
+      "args": ["-y", "effect-mcp@latest"]
+    }
+  }
+}
